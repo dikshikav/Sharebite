@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donate Food</title>
+</head>
+
+<body style="font-family:Arial; text-align:center; padding-top:40px;">
+
+    <h1>🍛 Donate Food</h1>
+
+    <form onsubmit="saveDonate(event)">
+
+        <input type="text" placeholder="Food Name"><br><br>
+        <input type="text" placeholder="Quantity"><br><br>
+        <input type="text" placeholder="Location"><br><br>
+
+        <button type="submit" style="padding:10px 20px; background:green; color:white; border:none;">
+            Submit Donation
+        </button>
+
+    </form>
+
+    <script>
+        function saveDonate(event){
+            event.preventDefault();
+
+            let inputs = document.querySelectorAll("input");
+
+            let data = {
+                food: inputs[0].value,
+                qty: inputs[1].value,
+                loc: inputs[2].value
+            };
+
+            let existing = JSON.parse(localStorage.getItem("donations")) || [];
+            existing.push(data);
+
+            localStorage.setItem("donations", JSON.stringify(existing));
+
+            alert("Donation Saved!");
+            window.location.href = "index.html";
+
+            inputs.forEach(i => i.value = "");
+        }
+    </script>
+
+</body>
+</html>

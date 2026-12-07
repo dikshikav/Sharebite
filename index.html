@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShareBite</title>
+</head>
+
+<body style="font-family:Arial; margin:0; background:#eef2f3;">
+
+<!-- HEADER -->
+<div style="background:linear-gradient(90deg,#2e7d32,#43a047); color:white; padding:20px; text-align:center;">
+    <h1>🍲 ShareBite</h1>
+    <p>Smart Food Sharing Platform</p>
+</div>
+
+<div style="padding:15px;">
+
+    <!-- LOGIN CHECK -->
+    <script>
+        let user = localStorage.getItem("user");
+        if(!user){
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <!-- WELCOME -->
+    <h3 id="welcome"></h3>
+
+    <button onclick="logout()" style="padding:8px 15px; background:red; color:white; border:none; border-radius:6px;">
+        Logout
+    </button>
+
+    <h3 style="margin-top:20px;">Donate or Request Food Easily</h3>
+
+    <!-- BUTTONS -->
+    <a href="donate.html">
+        <button style="padding:12px 20px; margin:8px; background:#4caf50; color:white; border:none; border-radius:10px;">
+            🍛 Donate Food
+        </button>
+    </a>
+
+    <a href="request.html">
+        <button style="padding:12px 20px; margin:8px; background:#ff9800; color:white; border:none; border-radius:10px;">
+            🍽️ Request Food
+        </button>
+    </a>
+
+    <hr>
+
+    <!-- SEARCH -->
+    <input id="search" onkeyup="searchData()" placeholder="Search food..." 
+    style="padding:10px; width:90%; border-radius:8px; border:1px solid #ccc;">
+
+    <h2>📦 Donations</h2>
+    <div id="list"></div>
+
+    <h2>🍽️ Requests</h2>
+    <div id="requestList"></div>
+
+</div>
+
+<script>
+
+user = localStorage.getItem("user");
+document.getElementById("welcome").innerText =
+"Welcome " + user;
+
+// DONATIONS
+let donations = JSON.parse(localStorage.getItem("donations")) || [];
+
+// REQUESTS
+let requests = JSON.parse(localStorage.getItem("requests")) || [];
+
+function render(){
+
+    let list = document.getElementById("list");
+    let rlist = document.getElementById("requestList");
+
+    list.innerHTML = "";
+    rlist.innerHTML = "";
+
+    if(donations.length === 0){
+        list.innerHTML = "<p>No donations yet</p>";
+    }
+
+    if(requests.length === 0){
+        rlist.innerHTML = "<p>No requests yet</p>";
+    }
+
+    donations.forEach(d => {
+        list.innerHTML += `
+        <div style="background:white; padding:10px; margin:8px; border-radius:8px;">
+            <b>${d.food}</b> | Qty: ${d.qty} | 📍 ${d.loc}
+        </div>`;
+    });
+
+    requests.forEach(r => {
+        rlist.innerHTML += `
+        <div style="background:white; padding:10px; margin:8px; border-radius:8px;">
+            <b>${r.food}</b> | Name: ${r.name} | 📍 ${r.location}
+        </div>`;
+    });
+}
+
+render();
+
+// SEARCH
+function searchData(){
+    let value = document.getElementById("search").value.toLowerCase();
+
+    let filteredDonations = donations.filter(d =>
+        d.food.toLowerCase().includes(value) ||
+        d.loc.toLowerCase().includes(value)
+    );
+
+    let filteredRequests = requests.filter(r =>
+        r.food.toLowerCase().includes(value) ||
+        r.location.toLowerCase().includes(value)
+    );
+
+    let list = document.getElementById("list");
+    let rlist = document.getElementById("requestList");
+
+    list.innerHTML = "";
+    rlist.innerHTML = "";
+
+    filteredDonations.forEach(d => {
+        list.innerHTML += `
+        <div style="background:white; padding:10px; margin:8px; border-radius:8px;">
+            <b>${d.food}</b> | Qty: ${d.qty} | 📍 ${d.loc}
+        </div>`;
+    });
+
+    filteredRequests.forEach(r => {
+        rlist.innerHTML += `
+        <div style="background:white; padding:10px; margin:8px; border-radius:8px;">
+            <b>${r.food}</b> | Name: ${r.name} | 📍 ${r.location}
+        </div>`;
+    });
+}
+
+// FIXED LOGOUT (IMPORTANT)
+function logout(){
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

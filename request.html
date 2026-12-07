@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Request Food</title>
+</head>
+
+<body style="font-family:Arial; text-align:center; padding-top:40px;">
+
+    <h1>🍽️ Request Food</h1>
+
+    <form onsubmit="saveRequest(event)">
+
+        <input type="text" placeholder="Name"><br><br>
+        <input type="text" placeholder="Location"><br><br>
+        <input type="text" placeholder="Food Needed"><br><br>
+
+        <button type="submit" style="padding:10px 20px; background:orange; color:white;">
+            Submit Request
+        </button>
+
+    </form>
+
+    <script>
+        function saveRequest(event){
+            event.preventDefault();
+
+            let inputs = document.querySelectorAll("input");
+
+            let data = {
+                name: inputs[0].value,
+                location: inputs[1].value,
+                food: inputs[2].value
+            };
+
+            let existing = JSON.parse(localStorage.getItem("requests")) || [];
+            existing.push(data);
+
+            localStorage.setItem("requests", JSON.stringify(existing));
+
+            alert("Request Saved!");
+            window.location.href = "index.html";
+
+            inputs.forEach(i => i.value = "");
+        }
+    </script>
+
+</body>
+</html>

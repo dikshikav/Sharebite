@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - ShareBite</title>
+</head>
+
+<body style="font-family:Arial; text-align:center; padding-top:80px;">
+
+    <h1>Login</h1>
+
+    <input id="user" placeholder="Username" style="padding:10px; width:200px;"><br><br>
+
+    <input type="password" placeholder="Password" style="padding:10px; width:200px;"><br><br>
+
+    <button onclick="login()" style="padding:10px 20px; background:blue; color:white; border:none;">
+        Login
+    </button>
+
+    <script>
+        function login() {
+            let u = document.getElementById("user").value;
+            localStorage.setItem("user", u);
+            alert("Welcome " + u);
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
